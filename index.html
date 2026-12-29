@@ -22,7 +22,7 @@ header{width:100%;max-width:1150px;display:flex;justify-content:space-between;al
 main{width:100%;flex:1;display:grid;place-items:center;padding:50px 0 38px}
 .scene{text-align:center;width:min(100%,700px);display:flex;flex-direction:column;align-items:center;animation:arrive 1.1s ease both}
 @keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.date{font-size:.76rem;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:0 0 15px}
+.date{font-size:.76rem;letter-spacing:.24em;color:var(--gold);margin:0 0 15px}
 h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.75rem,min(7.4vw,9.5vh),5.2rem);line-height:1.05;letter-spacing:-.045em;margin:0;text-shadow:0 2px 30px #eec99c26}
 h1 span{display:block;color:var(--gold)}
 .lede{font-family:Georgia,serif;font-size:clamp(1.04rem,2.8vw,1.28rem);line-height:1.65;color:#d6d9df;max-width:395px;margin:18px 0 33px;transition:opacity .35s ease}
@@ -30,7 +30,7 @@ h1 span{display:block;color:var(--gold)}
 @media(hover:hover){.envelope:enabled:hover{transform:translateY(-5px)}}.envelope:disabled{cursor:default}.envelope:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:5px}
 .env-back{position:absolute;inset:0;border-radius:5px;background:#bead90;border:1px solid #c4ad80;overflow:visible}
 .paper-peek{position:absolute;z-index:2;left:10%;right:10%;top:6%;height:92%;background:#f8f1df;border-radius:3px;box-shadow:0 -1px 5px #493b3c33;transition:transform .7s cubic-bezier(.16,1,.3,1) .4s}
-.paper-peek:before{content:"For Lyn";color:#897655;font:italic 1.25rem Georgia,serif;position:absolute;left:0;right:0;top:15px}
+.paper-peek:before{content:"for lyn";color:#897655;font:italic 1.25rem Georgia,serif;position:absolute;left:0;right:0;top:15px}
 .env-bottom{position:absolute;z-index:3;inset:0;background:linear-gradient(180deg,#eadcbd 55%,#d3bf98);clip-path:polygon(0 100%,50% 58%,100% 100%);border-radius:0 0 5px 5px}
 .env-left{position:absolute;z-index:3;inset:0;background:linear-gradient(90deg,#dfcfad,#d2bf97 50%);clip-path:polygon(0 0,50% 58%,50% 64%,0 100%);border-radius:5px 0 0 5px}
 .env-right{position:absolute;z-index:3;inset:0;background:linear-gradient(270deg,#dfcfad,#d2bf97 50%);clip-path:polygon(100% 0,50% 58%,50% 64%,100% 100%);border-radius:0 5px 5px 0}
@@ -57,10 +57,10 @@ footer{font:italic .95rem Georgia,serif;color:#b7bfce;text-align:center}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body><div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div><div class="moon" aria-hidden="true"></div>
-<div class="shell"><header><div class="brand">NEW YEAR · 2027</div><button class="music" id="music" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicText">Play music</span></button></header>
-<main><section class="scene" id="scene" aria-label="New Year greeting"><p class="date">A little wish for you</p><h1>Happy New Year,<span>Lyn.</span></h1><p class="lede">As a new year begins, here's a little something I wanted to share with you.</p>
-<button type="button" class="envelope" id="envelope" aria-label="Open your letter"><span class="env-back"></span><span class="paper-peek"></span><span class="env-left"></span><span class="env-right"></span><span class="env-bottom"></span><span class="env-flap"></span><span class="seal">R</span></button>
-<p class="from">From Ray, with warm wishes.</p><button type="button" class="open" id="open">Open your letter</button></section>
+<div class="shell"><header><div class="brand">new year · 2027</div><button class="music" id="music" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicText">play music</span></button></header>
+<main><section class="scene" id="scene" aria-label="New Year greeting"><p class="date">a little wish for you</p><h1>happy new year,<span>lyn.</span></h1><p class="lede">as a new year begins, here's a little something i wanted to share with you.</p>
+<button type="button" class="envelope" id="envelope" aria-label="Open your letter"><span class="env-back"></span><span class="paper-peek"></span><span class="env-left"></span><span class="env-right"></span><span class="env-bottom"></span><span class="env-flap"></span><span class="seal">r</span></button>
+<p class="from">from ray, with warm wishes.</p><button type="button" class="open" id="open">open your letter</button></section>
 <section class="letter-view" id="letterView" hidden><article class="letter" aria-labelledby="letterTitle"><div class="letter-date">January 1, 2027</div><h2 id="letterTitle" tabindex="-1">dear lyn,</h2>
 <p>happy new year! :)</p>
 <p>it's been quite a while, and although we don't get to talk as much as we used to, getting to know you is something i'll always be grateful for. even though things are different now, i'm glad our paths crossed, and i'll always appreciate the moments we shared.</p>
@@ -71,7 +71,7 @@ footer{font:italic .95rem Georgia,serif;color:#b7bfce;text-align:center}
 <p>take care of yourself, lyn. i'm always rooting for you, even from afar.</p>
 <p>happy 2027. :)</p>
 <p class="signature">— ray</p></article><button type="button" class="close" id="close">Back to the envelope</button></section></main>
-<footer>May this year be kind to you.</footer></div>
+<footer>may this year be kind to you.</footer></div>
 <audio id="track" loop preload="none" src="midnight.mp3"></audio>
 <script>
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0,dpr,skyH=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,7 +85,7 @@ function reveal(){if(opening)return;opening=true;open.disabled=true;envelope.dis
 open.addEventListener('click',reveal);envelope.addEventListener('click',reveal);close.addEventListener('click',()=>{letter.hidden=true;scene.hidden=false;envelope.classList.remove('unsealed');scene.classList.remove('opening');envelope.disabled=false;open.disabled=false;opening=false;open.focus({preventScroll:true});window.scrollTo({top:0,behavior:reduced?'instant':'smooth'})});
 const music=document.getElementById('music'),musicText=document.getElementById('musicText'),track=document.getElementById('track');track.volume=.35;let musicFailed=false;
 // The label follows the real player state, so it stays right after a call, headset button or quick double tap.
-function syncMusic(){const on=!track.paused;music.setAttribute('aria-pressed',String(on));musicText.textContent=on?'Pause music':musicFailed?'Music unavailable':'Play music'}
+function syncMusic(){const on=!track.paused;music.setAttribute('aria-pressed',String(on));musicText.textContent=on?'pause music':musicFailed?'music unavailable':'play music'}
 track.addEventListener('play',syncMusic);track.addEventListener('pause',syncMusic);
 music.addEventListener('click',async()=>{if(!track.paused){track.pause();return}if(musicFailed){musicFailed=false;track.load()}try{await track.play()}catch(e){if(e.name==='AbortError')return;musicFailed=true;track.pause();syncMusic()}});
 </script></body></html>
