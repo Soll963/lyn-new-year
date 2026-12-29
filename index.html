@@ -77,7 +77,9 @@ footer{font:italic .95rem Georgia,serif;color:#b7bfce;text-align:center}
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0,dpr,skyH=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Phones fire resize whenever the address bar hides or shows, so keep the same stars unless the width really changed.
 function resize(){const sameSky=innerWidth===w&&innerHeight<=skyH;dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(!sameSky){skyH=h+160;stars=Array.from({length:Math.round(Math.min(210,w*h/4800)*skyH/h)},()=>({x:Math.random()*w,y:Math.random()*skyH,r:Math.random()*1.25+.2,a:Math.random()*.65+.22,p:Math.random()*6.28,s:Math.random()*.55+.15}))}paint(performance.now())}
-function paint(time){ctx.clearRect(0,0,w,h);for(const s of stars){const a=reduced?s.a:s.a*(.75+.25*Math.sin(time*.001*s.s+s.p));ctx.beginPath();ctx.fillStyle='rgba(255,240,211,'+a+')';ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}}
+// Stars drift slowly down and to the left. Bigger ones move faster, so they look closer. They stay still for reduced motion.
+function wrap(v,size){return((v%size)+size)%size}
+function paint(time){const t=reduced?0:time*.001;ctx.clearRect(0,0,w,h);for(const s of stars){const v=3+s.r*6,x=wrap(s.x-t*v,w+4)-2,y=wrap(s.y+t*v*.35,skyH);const a=reduced?s.a:s.a*(.75+.25*Math.sin(time*.001*s.s+s.p));ctx.beginPath();ctx.fillStyle='rgba(255,240,211,'+a+')';ctx.arc(x,y,s.r,0,Math.PI*2);ctx.fill();}}
 function loop(time){paint(time);requestAnimationFrame(loop)}
 resize();if(!reduced)requestAnimationFrame(loop);addEventListener('resize',resize);
 const scene=document.getElementById('scene'),envelope=document.getElementById('envelope'),open=document.getElementById('open'),letter=document.getElementById('letterView'),close=document.getElementById('close');let opening=false;
