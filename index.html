@@ -80,7 +80,13 @@ function resize(){const sameSky=innerWidth===w&&innerHeight<=skyH;dpr=Math.min(d
 // Stars drift slowly down and to the left. Bigger ones move faster, so they look closer. They stay still for reduced motion.
 function wrap(v,size){return((v%size)+size)%size}
 function paint(time){const t=reduced?0:time*.001;ctx.clearRect(0,0,w,h);for(const s of stars){const v=3+s.r*6,x=wrap(s.x-t*v,w+4)-2,y=wrap(s.y+t*v*.35,skyH);const a=reduced?s.a:s.a*(.75+.25*Math.sin(time*.001*s.s+s.p));ctx.beginPath();ctx.fillStyle='rgba(255,240,211,'+a+')';ctx.arc(x,y,s.r,0,Math.PI*2);ctx.fill();}}
-function loop(time){paint(time);requestAnimationFrame(loop)}
+// One shooting star shortly after the page opens, then another every 7 to 14 seconds.
+let meteor=null,nextMeteor=2500;
+function shoot(time){if(!meteor){if(time<nextMeteor)return;const angle=2.5+Math.random()*.3;meteor={start:time,life:900+Math.random()*400,x:w*(.45+Math.random()*.5),y:h*(.03+Math.random()*.27),dx:Math.cos(angle),dy:Math.sin(angle),far:Math.min(460,w*.75)}}
+const k=(time-meteor.start)/meteor.life;if(k>=1){meteor=null;nextMeteor=time+7000+Math.random()*7000;return}
+const m=meteor,glow=Math.sin(Math.PI*k),go=m.far*k,tail=Math.min(go,130*glow),x=m.x+m.dx*go,y=m.y+m.dy*go,tx=x-m.dx*tail,ty=y-m.dy*tail,trail=ctx.createLinearGradient(x,y,tx,ty);trail.addColorStop(0,'rgba(255,246,224,'+.95*glow+')');trail.addColorStop(1,'rgba(255,240,211,0)');
+ctx.strokeStyle=trail;ctx.lineWidth=1.7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke()}
+function loop(time){paint(time);shoot(time);requestAnimationFrame(loop)}
 resize();if(!reduced)requestAnimationFrame(loop);addEventListener('resize',resize);
 const scene=document.getElementById('scene'),envelope=document.getElementById('envelope'),open=document.getElementById('open'),letter=document.getElementById('letterView'),close=document.getElementById('close');let opening=false;
 function reveal(){if(opening)return;opening=true;open.disabled=true;envelope.disabled=true;envelope.classList.add('unsealed');scene.classList.add('opening');setTimeout(()=>{scene.hidden=true;letter.hidden=false;document.getElementById('letterTitle').focus({preventScroll:true});window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});},reduced?0:1350)}
